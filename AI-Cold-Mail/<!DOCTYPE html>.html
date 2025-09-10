@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cold Mail Generator - Create Perfect Outreach Emails</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .typing-animation {
+            border-right: 2px solid #667eea;
+            animation: typing 2s steps(20) infinite;
+        }
+        @keyframes typing {
+            0%, 50% { border-color: #667eea; }
+            51%, 100% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <h1 class="text-2xl font-bold">AI Cold Mail Generator</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="hover:text-blue-200 transition-colors">Features</a>
+                    <a href="#" class="hover:text-blue-200 transition-colors">Templates</a>
+                    <a href="#" class="hover:text-blue-200 transition-colors">Pricing</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6">Generate Perfect Cold Emails with AI</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                Create personalized, high-converting cold emails in seconds. Our AI analyzes your target audience and crafts compelling messages that get responses.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button onclick="scrollToGenerator()" class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Start Generating
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    Watch Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Generator Section -->
+    <section id="generator" class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">AI Email Generator</h3>
+                    <p class="text-gray-600">Fill in the details below and let our AI create your perfect cold email</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Input Form -->
+                    <div class="bg-white rounded-xl card-shadow p-8">
+                        <h4 class="text-xl font-semibold mb-6 text-gray-800">Email Details</h4>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                                <input type="text" id="senderName" placeholder="John Smith" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Your Company</label>
+                                <input type="text" id="senderCompany" placeholder="TechCorp Solutions" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient Name</label>
+                                <input type="text" id="recipientName" placeholder="Sarah Johnson" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient Company</label>
+                                <input type="text" id="recipientCompany" placeholder="ABC Marketing Inc." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Purpose</label>
+                                <select id="emailPurpose" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">Select purpose...</option>
+                                    <option value="sales">Sales Outreach</option>
+                                    <option value="partnership">Partnership Proposal</option>
+                                    <option value="networking">Networking</option>
+                                    <option value="job">Job Opportunity</option>
+                                    <option value="collaboration">Collaboration</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Key Message</label>
+                                <textarea id="keyMessage" rows="3" placeholder="What's your main value proposition or message?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tone</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <button onclick="selectTone('professional')" class="tone-btn px-4 py-2 border border-gray-300 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition-colors" data-tone="professional">Professional</button>
+                                    <button onclick="selectTone('friendly')" class="tone-btn px-4 py-2 border border-gray-300 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition-colors" data-tone="friendly">Friendly</button>
+                                    <button onclick="selectTone('casual')" class="tone-btn px-4 py-2 border border-gray-300 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition-colors" data-tone="casual">Casual</button>
+                                </div>
+                            </div>
+
+                            <button onclick="generateEmail()" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all transform hover:scale-105">
+                                ✨ Generate AI Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Generated Email Output -->
+                    <div class="bg-white rounded-xl card-shadow p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h4 class="text-xl font-semibold text-gray-800">Generated Email</h4>
+                            <button onclick="copyEmail()" id="copyBtn" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition-colors">
+                                📋 Copy
+                            </button>
+                        </div>
+
+                        <div id="emailOutput" class="bg-gray-50 rounded-lg p-6 min-h-96">
+                            <div class="text-center text-gray-500 py-12">
+                                <div class="text-4xl mb-4">📧</div>
+                                <p>Your AI-generated email will appear here</p>
+                                <p class="text-sm mt-2">Fill in the form and click "Generate AI Email" to get started</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex space-x-3">
+                            <button onclick="regenerateEmail()" id="regenerateBtn" class="flex-1 bg-purple-100 text-purple-700 py-3 rounded-lg font-medium hover:bg-purple-200 transition-colors" style="display: none;">
+                                🔄 Regenerate
+                            </button>
+                            <button onclick="downloadEmail()" id="downloadBtn" class="flex-1 bg-blue-100 text-blue-700 py-3 rounded-lg font-medium hover:bg-blue-200 transition-colors" style="display: none;">
+                                💾 Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">Why Choose Our AI Generator?</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">Powered by advanced AI to create emails that actually get responses</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎯</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Personalized Content</h4>
+                    <p class="text-gray-600">AI analyzes recipient data to create highly personalized and relevant emails</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Lightning Fast</h4>
+                    <p class="text-gray-600">Generate professional cold emails in seconds, not hours</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📈</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Higher Response Rates</h4>
+                    <p class="text-gray-600">Optimized for engagement with proven email structures and psychology</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="text-2xl">🤖</span>
+                        <span class="text-xl font-bold">AI Cold Mail</span>
+                    </div>
+                    <p class="text-gray-400">Generate perfect cold emails with the power of AI</p>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Product</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Templates</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Support</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Docs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Company</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 AI Cold Mail Generator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let selectedTone = 'professional';
+        let currentEmail = '';
+
+        function scrollToGenerator() {
+            document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectTone(tone) {
+            selectedTone = tone;
+            document.querySelectorAll('.tone-btn').forEach(btn => {
+                btn.classList.remove('border-purple-500', 'bg-purple-50', 'text-purple-700');
+                btn.classList.add('border-gray-300', 'text-gray-700');
+            });
+            
+            const selectedBtn = document.querySelector(`[data-tone="${tone}"]`);
+            selectedBtn.classList.remove('border-gray-300', 'text-gray-700');
+            selectedBtn.classList.add('border-purple-500', 'bg-purple-50', 'text-purple-700');
+        }
+
+        function generateEmail() {
+            const senderName = document.getElementById('senderName').value;
+            const senderCompany = document.getElementById('senderCompany').value;
+            const recipientName = document.getElementById('recipientName').value;
+            const recipientCompany = document.getElementById('recipientCompany').value;
+            const emailPurpose = document.getElementById('emailPurpose').value;
+            const keyMessage = document.getElementById('keyMessage').value;
+
+            if (!senderName || !recipientName || !emailPurpose || !keyMessage) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Show loading state
+            const output = document.getElementById('emailOutput');
+            output.innerHTML = `
+                <div class="text-center py-12">
+                    <div class="animate-spin w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+                    <p class="text-gray-600">AI is crafting your perfect email...</p>
+                </div>
+            `;
+
+            // Simulate AI generation
+            setTimeout(() => {
+                currentEmail = createEmail(senderName, senderCompany, recipientName, recipientCompany, emailPurpose, keyMessage, selectedTone);
+                displayEmail(currentEmail);
+                
+                // Show action buttons
+                document.getElementById('regenerateBtn').style.display = 'block';
+                document.getElementById('downloadBtn').style.display = 'block';
+            }, 2000);
+        }
+
+        function createEmail(sender, senderCompany, recipient, recipientCompany, purpose, message, tone) {
+            const subjects = {
+                sales: `Quick question about ${recipientCompany}'s growth goals`,
+                partnership: `Partnership opportunity for ${recipientCompany}`,
+                networking: `Connecting with fellow ${purpose} professional`,
+                job: `Exciting opportunity at ${senderCompany}`,
+                collaboration: `Collaboration idea for ${recipientCompany}`
+            };
+
+            const greetings = {
+                professional: `Dear ${recipient},`,
+                friendly: `Hi ${recipient},`,
+                casual: `Hey ${recipient},`
+            };
+
+            const openings = {
+                sales: `I hope this email finds you well. I've been following ${recipientCompany}'s impressive work in the industry, and I believe we might have an opportunity to help accelerate your growth.`,
+                partnership: `I hope you're doing well. I've been impressed by ${recipientCompany}'s recent achievements and think there might be a great partnership opportunity between our companies.`,
+                networking: `I hope this message finds you well. I came across your profile and was impressed by your work at ${recipientCompany}.`,
+                job: `I hope you're having a great week. I wanted to reach out because we have an exciting opportunity at ${senderCompany} that I think might interest you.`,
+                collaboration: `I hope this email finds you well. I've been following ${recipientCompany}'s innovative work and believe we could create something amazing together.`
+            };
+
+            const closings = {
+                professional: `I would appreciate the opportunity to discuss this further at your convenience. Would you be available for a brief 15-minute call next week?`,
+                friendly: `I'd love to chat more about this if you're interested. Are you free for a quick call sometime next week?`,
+                casual: `Let me know if this sounds interesting to you. Happy to jump on a quick call whenever works for you!`
+            };
+
+            return `Subject: ${subjects[purpose]}
+
+${greetings[tone]}
+
+${openings[purpose]}
+
+${message}
+
+${closings[tone]}
+
+Best regards,
+${sender}
+${senderCompany}`;
+        }
+
+        function displayEmail(email) {
+            const output = document.getElementById('emailOutput');
+            output.innerHTML = `
+                <div class="whitespace-pre-wrap font-mono text-sm leading-relaxed">
+${email}
+                </div>
+            `;
+        }
+
+        function copyEmail() {
+            if (!currentEmail) return;
+            
+            navigator.clipboard.writeText(currentEmail).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Copied!';
+                btn.classList.add('bg-green-100', 'text-green-700');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-green-100', 'text-green-700');
+                }, 2000);
+            });
+        }
+
+        function regenerateEmail() {
+            generateEmail();
+        }
+
+        function downloadEmail() {
+            if (!currentEmail) return;
+            
+            const blob = new Blob([currentEmail], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cold-email.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize with professional tone selected
+        selectTone('professional');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97cd07f0d7aa47f1',t:'MTc1NzQ4NzQ0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
